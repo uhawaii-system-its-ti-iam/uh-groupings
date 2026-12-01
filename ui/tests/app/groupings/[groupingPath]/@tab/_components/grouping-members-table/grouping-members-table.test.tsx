@@ -21,21 +21,53 @@ const pageSize = parseInt(process.env.NEXT_PUBLIC_PAGE_SIZE as string);
 
 describe('GroupingMembersTable', () => {
     const groupingPath = 'tmp:testiwta:testiwta-aux';
-    const groupingMembers = Array.from(
-        { length: pageSize },
-        (_, i) =>
-            ({
-                uid: `uid-${i}`,
-                uhUuid: `uhUuid-${i}`,
-                name: `name-${i}`,
-                firstName: `firstName-${i}`,
-                lastName: `lastName-${i}`
-            }) as GroupingGroupMember
-    );
+
+    const groupingMembers: GroupingGroupMember[] = [
+        {
+            resultCode: 'SUCCESS',
+            uid: 'testiwta',
+            uhUuid: '99997010',
+            name: 'Testf-iwt-a TestIAM-staff',
+            firstName: 'Testf-iwt-a',
+            lastName: 'TestIAM-staff'
+        },
+        {
+            resultCode: 'SUCCESS',
+            uid: 'testiwtb',
+            uhUuid: '99997027',
+            name: 'Testf-iwt-b TestIAM-staff',
+            firstName: 'Testf-iwt-b',
+            lastName: 'TestIAM-staff'
+        },
+        {
+            resultCode: 'SUCCESS',
+            uid: 'testiwtc',
+            uhUuid: '99997033',
+            name: 'Testf-iwt-c TestIAM-staff',
+            firstName: 'Testf-iwt-c',
+            lastName: 'TestIAM-staff'
+        },
+        {
+            resultCode: 'SUCCESS',
+            uid: 'testiwtd',
+            uhUuid: '99997043',
+            name: 'Testf-iwt-d TestIAM-faculty',
+            firstName: 'Testf-iwt-d',
+            lastName: 'TestIAM-faculty'
+        },
+        {
+            resultCode: 'SUCCESS',
+            uid: 'testiwte',
+            uhUuid: '99997056',
+            name: 'Testf-iwt-e TestIAM-student',
+            firstName: 'Testf-iwt-e',
+            lastName: 'TestIAM-student'
+        }
+    ];
     const mockGroupingGroupMembers = {
         resultCode: 'SUCCESS',
         groupPath: 'tmp:testiwta:testiwta-aux',
-        size: pageSize,
+        size: groupingMembers.length,
         members: groupingMembers
     } as GroupingGroupMembers;
 

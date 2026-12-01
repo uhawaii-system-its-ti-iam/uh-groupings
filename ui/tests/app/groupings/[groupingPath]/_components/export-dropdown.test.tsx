@@ -24,8 +24,18 @@ vi.mock('@/components/ui/tooltip', () => ({
 vi.mock('@/lib/actions', () => ({
     getGroupingMembers: vi.fn().mockResolvedValue({
         members: [
-            { lastName: 'lstName1', firstName: 'firstName1', uid: 'uid1', uhUuid: '1234' },
-            { lastName: 'lastName2', firstName: 'firstName2', uid: '', uhUuid: '5678' }
+            {
+                lastName: 'TestIAM-staff',
+                firstName: 'Testf-iwt-a',
+                uid: 'testiwta',
+                uhUuid: '99997010'
+            },
+            {
+                lastName: 'TestIAM-staff',
+                firstName: 'Testf-iwt-b',
+                uid: '',
+                uhUuid: '99997027'
+            }
         ]
     })
 }));

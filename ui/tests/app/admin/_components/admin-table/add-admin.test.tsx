@@ -29,8 +29,8 @@ describe('AddAdmin', () => {
     it('renders input and add button', () => {
         render(
             <AddAdmin
-                uids={['test-uid']}
-                uhUuids={['test-uhUuid']}
+                uids={[testUser.uid]}
+                uhUuids={[testUser.uhUuid]}
                 onAddAdmin={mockOnAddAdmin}
             />
         );
@@ -72,7 +72,7 @@ describe('AddAdmin', () => {
         );
 
         fireEvent.change(screen.getByPlaceholderText(/UH Username/i), {
-            target: { value: 'user1,user2' }
+            target: { value: 'testiwta,testiwtb' }
         });
 
         fireEvent.click(screen.getByRole('button', { name: /add/i }));

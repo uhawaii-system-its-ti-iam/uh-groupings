@@ -28,17 +28,43 @@ describe('GroupingMembersTab', () => {
         resultCode: 'SUCCESS',
         groupPath: groupingPath,
         size: pageSize,
-        members: Array.from(
-            { length: 20 },
-            (_, i) =>
-                ({
-                    uid: `uid-${i}`,
-                    uhUuid: `uhUuid-${i}`,
-                    name: `name-${i}`,
-                    firstName: `firstName-${i}`,
-                    lastName: `lastName-${i}`
-                }) as GroupingGroupMember
-        )
+        members: [
+            {
+                uid: 'testiwta',
+                uhUuid: '99997010',
+                name: 'Testf-iwt-a TestIAM-staff',
+                firstName: 'Testf-iwt-a',
+                lastName: 'TestIAM-staff'
+            },
+            {
+                uid: 'testiwtb',
+                uhUuid: '99997027',
+                name: 'Testf-iwt-b TestIAM-staff',
+                firstName: 'Testf-iwt-b',
+                lastName: 'TestIAM-staff'
+            },
+            {
+                uid: 'testiwtc',
+                uhUuid: '99997033',
+                name: 'Testf-iwt-c TestIAM-staff',
+                firstName: 'Testf-iwt-c',
+                lastName: 'TestIAM-staff'
+            },
+            {
+                uid: 'testiwtd',
+                uhUuid: '99997043',
+                name: 'Testf-iwt-d TestIAM-faculty',
+                firstName: 'Testf-iwt-d',
+                lastName: 'TestIAM-faculty'
+            },
+            {
+                uid: 'testiwte',
+                uhUuid: '99997056',
+                name: 'Testf-iwt-e TestIAM-student',
+                firstName: 'Testf-iwt-e',
+                lastName: 'TestIAM-student'
+            }
+        ] as GroupingGroupMember[]
     };
 
     it('should render the GroupingsMembersTable', async () => {

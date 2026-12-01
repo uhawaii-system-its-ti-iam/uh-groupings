@@ -17,9 +17,9 @@ describe('AddMemberModal', () => {
         render(
             <AddMemberModal
                 open={true}
-                uid="test-uid"
-                name="test-user"
-                uhUuid="test-uhUuid"
+                uid="testiwta"
+                name="Testf-iwt-a TestIAM-staff"
+                uhUuid="99997010"
                 group="test-group"
                 onConfirm={mockConfirm}
                 onClose={mockClose}
@@ -31,9 +31,9 @@ describe('AddMemberModal', () => {
 
         expect(screen.getByTestId('add-member-modal')).toBeInTheDocument();
         expect(screen.getByText('Add Member')).toBeInTheDocument();
-        expect(screen.getAllByText('test-user')).toHaveLength(2);
-        expect(screen.getByText('test-uid')).toBeInTheDocument();
-        expect(screen.getByText('test-uhUuid')).toBeInTheDocument();
+        expect(screen.getAllByText('Testf-iwt-a TestIAM-staff')).toHaveLength(2);
+        expect(screen.getByText('testiwta')).toBeInTheDocument();
+        expect(screen.getByText('99997010')).toBeInTheDocument();
         expect(screen.getAllByText('test-group')).toHaveLength(2);
     });
 

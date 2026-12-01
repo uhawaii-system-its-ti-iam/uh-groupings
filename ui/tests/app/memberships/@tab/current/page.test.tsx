@@ -26,7 +26,7 @@ beforeEach(() => {
 describe('CurrentMembershipsTab', () => {
     it('renders CurrentMembershipsTab content', async () => {
         const { getAuthorizedUser } = await import('@/lib/access/user.server');
-        vi.mocked(getAuthorizedUser).mockResolvedValue({ uid: 'test-user', uhUuid: '99997010', roles: [] } as never);
+        vi.mocked(getAuthorizedUser).mockResolvedValue({ uid: 'testiwta', uhUuid: '99997010', roles: [] } as never);
         render(await CurrentMembershipsTab());
         await waitFor(() => {
             expect(screen.getByRole('table')).toBeInTheDocument();

@@ -1,9 +1,10 @@
+
 import GroupingMemberUidCell from '@/app/groupings/[groupingPath]/@tab/_components/grouping-members-table/table-element/grouping-member-uid-cell';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 describe('GroupingMemberUidCell', () => {
-    const uid = 'uid';
+    const uid = 'testiwta';
 
     it('should render the uid', () => {
         render(<GroupingMemberUidCell uid={uid} />);
