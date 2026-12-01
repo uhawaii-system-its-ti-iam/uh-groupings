@@ -340,10 +340,10 @@ describe('Actions Component', () => {
 
         it('displays duplicate owners count in the header', () => {
             const mockDuplicates = {
-                'uuid1': {
-                    uhUuid: 'uuid1',
-                    name: 'John Doe',
-                    uid: 'jdoe',
+                '99997010': {
+                    uhUuid: '99997010',
+                    name: 'Testf-iwt-a TestIAM-staff',
+                    uid: 'testiwta',
                     paths: ['direct']
                 }
             };
@@ -359,10 +359,10 @@ describe('Actions Component', () => {
 
         it('displays duplicate owners table with correct headers', () => {
             const mockDuplicates = {
-                'uuid1': {
-                    uhUuid: 'uuid1',
-                    name: 'John Doe',
-                    uid: 'jdoe',
+                '99997010': {
+                    uhUuid: '99997010',
+                    name: 'Testf-iwt-a TestIAM-staff',
+                    uid: 'testiwta',
                     paths: ['direct']
                 }
             };
@@ -380,10 +380,10 @@ describe('Actions Component', () => {
 
         it('displays single duplicate owner with correct data', () => {
             const mockDuplicates = {
-                'uuid1': {
-                    uhUuid: 'uuid1',
-                    name: 'John Doe',
-                    uid: 'jdoe',
+                '99997010': {
+                    uhUuid: '99997010',
+                    name: 'Testf-iwt-a TestIAM-staff',
+                    uid: 'testiwta',
                     paths: ['DIRECT', 'owner-grouping:owners']
                 }
             };
@@ -394,23 +394,23 @@ describe('Actions Component', () => {
                     initialDuplicateOwnersCount={1}
                 />
             );
-            expect(screen.getByText('John Doe')).toBeInTheDocument();
-            expect(screen.getByText('jdoe')).toBeInTheDocument();
+            expect(screen.getByText('Testf-iwt-a TestIAM-staff')).toBeInTheDocument();
+            expect(screen.getByText('testiwta')).toBeInTheDocument();
             expect(screen.getByText('owner-grouping:owners')).toBeInTheDocument();
         });
 
         it('displays multiple duplicate owners with correct data', () => {
             const mockDuplicates = {
-                'uuid-123': {
-                    uhUuid: 'uuid-123',
-                    name: 'John Doe',
-                    uid: 'jdoe',
+                '99997010': {
+                    uhUuid: '99997010',
+                    name: 'Testf-iwt-a TestIAM-staff',
+                    uid: 'testiwta',
                     paths: ['DIRECT', 'owner-grouping:owners']
                 },
-                'uuid-456': {
-                    uhUuid: 'uuid-456',
-                    name: 'Jane Smith',
-                    uid: 'jsmith',
+                '99997027': {
+                    uhUuid: '99997027',
+                    name: 'Testf-iwt-b TestIAM-staff',
+                    uid: 'testiwtb',
                     paths: ['owner-grouping-1:owners', 'owner-grouping-2:owners']
                 }
             };
@@ -422,19 +422,19 @@ describe('Actions Component', () => {
                 />
             );
             expect(screen.getByText(/Duplicate Owners \(2\)/)).toBeInTheDocument();
-            expect(screen.getByText('John Doe')).toBeInTheDocument();
-            expect(screen.getByText('Jane Smith')).toBeInTheDocument();
-            expect(screen.getByText('jdoe')).toBeInTheDocument();
-            expect(screen.getByText('jsmith')).toBeInTheDocument();
+            expect(screen.getByText('Testf-iwt-a TestIAM-staff')).toBeInTheDocument();
+            expect(screen.getByText('Testf-iwt-b TestIAM-staff')).toBeInTheDocument();
+            expect(screen.getByText('testiwta')).toBeInTheDocument();
+            expect(screen.getByText('testiwtb')).toBeInTheDocument();
             expect(screen.getByText('owner-grouping:owners')).toBeInTheDocument();
         });
 
         it('displays all ownership sources for a duplicate owner', () => {
             const mockDuplicates = {
-                'uuid1': {
-                    uhUuid: 'uuid1',
-                    name: 'John Doe',
-                    uid: 'jdoe',
+                '99997010': {
+                    uhUuid: '99997010',
+                    name: 'Testf-iwt-a TestIAM-staff',
+                    uid: 'testiwta',
                     paths: ['DIRECT', 'owner-grouping-1:owners', 'owner-grouping-2:owners']
                 }
             };
@@ -451,10 +451,10 @@ describe('Actions Component', () => {
 
         it('displays dash when owner has no paths', () => {
             const mockDuplicates = {
-                'uuid1': {
-                    uhUuid: 'uuid1',
-                    name: 'John Doe',
-                    uid: 'jdoe',
+                '99997010': {
+                    uhUuid: '99997010',
+                    name: 'Testf-iwt-a TestIAM-staff',
+                    uid: 'testiwta',
                     paths: []
                 }
             };
@@ -470,10 +470,10 @@ describe('Actions Component', () => {
 
         it('has correct table styling with hover effect', () => {
             const mockDuplicates = {
-                'uuid1': {
-                    uhUuid: 'uuid1',
-                    name: 'John Doe',
-                    uid: 'jdoe',
+                '99997010': {
+                    uhUuid: '99997010',
+                    name: 'Testf-iwt-a TestIAM-staff',
+                    uid: 'testiwta',
                     paths: ['DIRECT', 'owner-grouping:owners']
                 }
             };

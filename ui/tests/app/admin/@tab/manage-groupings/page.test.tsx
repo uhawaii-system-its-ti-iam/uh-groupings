@@ -21,7 +21,7 @@ describe('GroupingsTab', () => {
     it("gets all groupings instead of only the current user's groupings", async () => {
         const { getAuthorizedUser } = await import('@/lib/access/user.server');
         const { setRoles } = await import('@/lib/access/authorization');
-        const user = { uid: 'test-user', uhUuid: '12345678', roles: [] };
+        const user = { uid: 'testiwta', uhUuid: '99997010', roles: [] };
         vi.mocked(getAuthorizedUser).mockResolvedValue(user as never);
         vi.mocked(setRoles).mockResolvedValue(user as never);
 

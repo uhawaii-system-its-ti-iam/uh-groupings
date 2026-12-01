@@ -16,19 +16,19 @@ describe('OwnersModal', () => {
         const mockOwners: GroupingGroupMember[] = [
             {
                 resultCode: 'SUCCESS',
-                uid: 'test-uid-1',
-                uhUuid: 'test-uhUuid-1',
-                name: 'test-user-1',
-                firstName: 'Test-1',
-                lastName: 'User-1'
+                uid: 'testiwta',
+                uhUuid: '99997010',
+                name: 'Testf-iwt-a TestIAM-staff',
+                firstName: 'Testf-iwt-a',
+                lastName: 'TestIAM-staff'
             },
             {
                 resultCode: 'SUCCESS',
-                uid: 'test-uid-2',
-                uhUuid: 'test-uhUuid-2',
-                name: 'test-user-2',
-                firstName: 'Test-2',
-                lastName: 'User-2'
+                uid: 'testiwtb',
+                uhUuid: '99997027',
+                name: 'Testf-iwt-b TestIAM-staff',
+                firstName: 'Testf-iwt-b',
+                lastName: 'TestIAM-staff'
             }
         ];
 
@@ -47,8 +47,8 @@ describe('OwnersModal', () => {
         expect(screen.getByText('UH Number')).toBeInTheDocument();
         expect(screen.getByText('Name')).toBeInTheDocument();
 
-        expect(screen.getByText('test-user-1')).toBeInTheDocument();
-        expect(screen.getByText('test-user-2')).toBeInTheDocument();
+        expect(screen.getByText('Testf-iwt-a TestIAM-staff')).toBeInTheDocument();
+        expect(screen.getByText('Testf-iwt-b TestIAM-staff')).toBeInTheDocument();
 
         const closeButton = await screen.findByRole('button', { name: 'Close' });
         expect(closeButton).toBeInTheDocument();

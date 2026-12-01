@@ -45,11 +45,11 @@ describe('AdminTableColumns', () => {
         if (!removeColumn || !removeColumn.cell) throw new Error('Remove column not found');
 
         const member: GroupingGroupMember = {
-            name: 'Test Admin',
-            uhUuid: '11111111',
-            uid: 'test-uid',
-            firstName: 'Test',
-            lastName: 'Admin',
+            name: 'Testf-iwt-a TestIAM-staff',
+            uhUuid: '99997010',
+            uid: 'testiwta',
+            firstName: 'Testf-iwt-a',
+            lastName: 'TestIAM-staff',
             resultCode: 'SUCCESS',
         };
 
@@ -58,7 +58,7 @@ describe('AdminTableColumns', () => {
         };
 
         render(<>{flexRender(removeColumn.cell, { row: mockRow } as never)}</>);
-        await user.click(screen.getByTestId('remove-user-11111111'));
+        await user.click(screen.getByTestId('remove-user-99997010'));
 
         expect(onOpenModal).toHaveBeenCalledTimes(1);
         expect(onOpenModal).toHaveBeenCalledWith(member);
@@ -69,11 +69,11 @@ describe('AdminTableColumns', () => {
         const columns = AdminTableColumns(onOpenModal);
 
         const member: GroupingGroupMember = {
-            name: 'Test Admin',
-            uhUuid: '11111111',
-            uid: 'test-uid',
-            firstName: 'Test',
-            lastName: 'Admin',
+            name: 'Testf-iwt-a TestIAM-staff',
+            uhUuid: '99997010',
+            uid: 'testiwta',
+            firstName: 'Testf-iwt-a',
+            lastName: 'TestIAM-staff',
             resultCode: 'SUCCESS',
         };
 
@@ -86,13 +86,13 @@ describe('AdminTableColumns', () => {
                 render(<>{flexRender(col.cell, { row } as never)}</>);
 
                 if (col.header === 'Admin Name')
-                    expect(screen.getByText('Test Admin')).toBeInTheDocument();
+                    expect(screen.getByText('Testf-iwt-a TestIAM-staff')).toBeInTheDocument();
 
                 if (col.header === 'UH Number')
-                    expect(screen.getByText('11111111')).toBeInTheDocument();
+                    expect(screen.getByText('99997010')).toBeInTheDocument();
 
                 if (col.header === 'UH Username')
-                    expect(screen.getByText('test-uid')).toBeInTheDocument();
+                    expect(screen.getByText('testiwta')).toBeInTheDocument();
             }
         });
     });
@@ -104,11 +104,11 @@ describe('AdminTableColumns', () => {
         if (!uidColumn || !uidColumn.cell) throw new Error('UH Username column not found');
 
         const member: GroupingGroupMember = {
-            name: 'Test Admin',
-            uhUuid: '11111111',
+            name: 'Testf-iwt-a TestIAM-staff',
+            uhUuid: '99997010',
             uid: '',
-            firstName: 'Test',
-            lastName: 'Admin',
+            firstName: 'Testf-iwt-a',
+            lastName: 'TestIAM-staff',
             resultCode: 'SUCCESS',
         };
 
@@ -128,11 +128,11 @@ describe('AdminTableColumns', () => {
         if (!uidColumn || !uidColumn.cell) throw new Error('UH Username column not found');
 
         const member: GroupingGroupMember = {
-            name: 'Test Admin',
-            uhUuid: '11111111',
+            name: 'Testf-iwt-a TestIAM-staff',
+            uhUuid: '99997010',
             uid: '',
-            firstName: 'Test',
-            lastName: 'Admin',
+            firstName: 'Testf-iwt-a',
+            lastName: 'TestIAM-staff',
             resultCode: 'SUCCESS',
         };
 
@@ -153,11 +153,11 @@ describe('AdminTableColumns', () => {
         if (!uidColumn || !uidColumn.cell) throw new Error('UH Username column not found');
 
         const member: GroupingGroupMember = {
-            name: 'Test Admin',
-            uhUuid: '11111111',
-            uid: 'test-uid',
-            firstName: 'Test',
-            lastName: 'Admin',
+            name: 'Testf-iwt-a TestIAM-staff',
+            uhUuid: '99997010',
+            uid: 'testiwta',
+            firstName: 'Testf-iwt-a',
+            lastName: 'TestIAM-staff',
             resultCode: 'SUCCESS',
         };
 
@@ -167,7 +167,7 @@ describe('AdminTableColumns', () => {
 
         render(<>{flexRender(uidColumn.cell, { row: mockRow } as never)}</>);
 
-        expect(screen.getByText('test-uid')).toBeInTheDocument();
+        expect(screen.getByText('testiwta')).toBeInTheDocument();
         expect(screen.queryByText('N/A')).not.toBeInTheDocument();
     });
 
@@ -178,11 +178,11 @@ describe('AdminTableColumns', () => {
         if (!removeColumn || !removeColumn.cell) throw new Error('Remove column not found');
 
         const member: GroupingGroupMember = {
-            name: 'Test Admin',
-            uhUuid: '11111111',
-            uid: 'test-uid',
-            firstName: 'Test',
-            lastName: 'Admin',
+            name: 'Testf-iwt-a TestIAM-staff',
+            uhUuid: '99997010',
+            uid: 'testiwta',
+            firstName: 'Testf-iwt-a',
+            lastName: 'TestIAM-staff',
             resultCode: 'SUCCESS',
         };
 
@@ -192,7 +192,7 @@ describe('AdminTableColumns', () => {
 
         render(<>{flexRender(removeColumn.cell, { row: mockRow } as never)}</>);
 
-        const button = screen.getByLabelText(/Remove Test Admin as admin/);
+        const button = screen.getByLabelText(/Remove Testf-iwt-a TestIAM-staff as admin/);
         expect(button).toBeInTheDocument();
     });
 });

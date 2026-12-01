@@ -130,6 +130,14 @@ const mockData = {
     }))
 };
 
+// Approved test accounts from Project Security and Test Data.
+const testAdmins = [
+    { resultCode: 'SUCCESS', uid: 'testiwta', uhUuid: '99997010', name: 'Testf-iwt-a TestIAM-staff', firstName: 'Testf-iwt-a', lastName: 'TestIAM-staff' },
+    { resultCode: 'SUCCESS', uid: 'testiwtb', uhUuid: '99997027', name: 'Testf-iwt-b TestIAM-staff', firstName: 'Testf-iwt-b', lastName: 'TestIAM-staff' },
+    { resultCode: 'SUCCESS', uid: 'testiwtc', uhUuid: '99997033', name: 'Testf-iwt-c TestIAM-staff', firstName: 'Testf-iwt-c', lastName: 'TestIAM-staff' },
+    { resultCode: 'SUCCESS', uid: 'testiwtd', uhUuid: '99997043', name: 'Testf-iwt-d TestIAM-faculty', firstName: 'Testf-iwt-d', lastName: 'TestIAM-faculty' }
+];
+
 beforeEach(() => {
     vi.clearAllMocks();
 });
@@ -245,16 +253,9 @@ describe('AdminTable', () => {
         const user = userEvent.setup();
 
         const members = [
-            { resultCode: 'SUCCESS', uid: 'uid-1', uhUuid: '111', name: 'Alice A', firstName: 'Alice', lastName: 'A' },
-            { resultCode: 'SUCCESS', uid: 'uid-2', uhUuid: '222', name: 'Bob B', firstName: 'Bob', lastName: 'B' },
-            {
-                resultCode: 'SUCCESS',
-                uid: 'uid-3',
-                uhUuid: '333',
-                name: 'Charlie C',
-                firstName: 'Charlie',
-                lastName: 'C'
-            }
+            testAdmins[0],
+            testAdmins[1],
+            testAdmins[2]
         ];
 
         const initialData = {
@@ -266,18 +267,18 @@ describe('AdminTable', () => {
 
         const { rerender } = render(<AdminTable groupingGroupMembers={initialData as any} />);
         expect(await screen.findByText('Manage Admins')).toBeInTheDocument();
-        expect(screen.getByText('Bob B')).toBeInTheDocument();
-        const trash = screen.getByTestId('remove-user-222');
+        expect(screen.getByText(testAdmins[1].name)).toBeInTheDocument();
+        const trash = screen.getByTestId(`remove-user-${testAdmins[1].uhUuid}`);
         await user.click(trash);
         const removeModal = await screen.findByTestId('remove-member-modal');
         expect(within(removeModal).getByText('Remove Member')).toBeInTheDocument();
-        expect(within(removeModal).getByText('Bob B')).toBeInTheDocument();
+        expect(within(removeModal).getByText(testAdmins[1].name)).toBeInTheDocument();
         const d = deferred<void>();
         removeAdminMock.mockReturnValueOnce(d.promise);
         await user.click(within(removeModal).getByRole('button', { name: 'Yes' }));
 
         expect(removeAdminMock).toHaveBeenCalledTimes(1);
-        expect(removeAdminMock).toHaveBeenCalledWith('uid-2');
+        expect(removeAdminMock).toHaveBeenCalledWith(testAdmins[1].uid);
         await waitFor(() => {
             expect(screen.getByTestId('spinner')).toBeInTheDocument();
         });
@@ -287,19 +288,19 @@ describe('AdminTable', () => {
         });
         const successModal = await screen.findByTestId('success-modal');
         expect(within(successModal).getByText('Remove Success')).toBeInTheDocument();
-        expect(within(successModal).getByText('Removed Bob B')).toBeInTheDocument();
+        expect(within(successModal).getByText(`Removed ${testAdmins[1].name}`)).toBeInTheDocument();
         expect(refreshMock).toHaveBeenCalled();
         const afterRemoveData = {
             ...initialData,
-            members: members.filter((m) => m.uid !== 'uid-2')
+            members: members.filter((m) => m.uid !== testAdmins[1].uid)
         };
 
         rerender(<AdminTable groupingGroupMembers={afterRemoveData as any} />);
 
         await waitFor(() => {
-            expect(screen.queryByText('Bob B')).not.toBeInTheDocument();
-            expect(screen.getByText('Alice A')).toBeInTheDocument();
-            expect(screen.getByText('Charlie C')).toBeInTheDocument();
+            expect(screen.queryByText(testAdmins[1].name)).not.toBeInTheDocument();
+            expect(screen.getByText(testAdmins[0].name)).toBeInTheDocument();
+            expect(screen.getByText(testAdmins[2].name)).toBeInTheDocument();
         });
     });
 
@@ -307,8 +308,8 @@ describe('AdminTable', () => {
         const user = userEvent.setup();
 
         const members = [
-            { resultCode: 'SUCCESS', uid: 'uid-1', uhUuid: '111', name: 'Alice A', firstName: 'Alice', lastName: 'A' },
-            { resultCode: 'SUCCESS', uid: 'uid-2', uhUuid: '222', name: 'Bob B', firstName: 'Bob', lastName: 'B' }
+            testAdmins[0],
+            testAdmins[1]
         ];
 
         const initialData = {
@@ -318,36 +319,29 @@ describe('AdminTable', () => {
             members
         };
 
-        const newUser = {
-            uid: 'uid-4',
-            uhUuid: '444',
-            name: 'David D',
-            firstName: 'David',
-            lastName: 'D',
-            resultCode: 'SUCCESS'
-        };
+        const newUser = testAdmins[3];
         memberAttributeResultsMock.mockResolvedValueOnce({
             results: [newUser]
         });
         const { rerender } = render(<AdminTable groupingGroupMembers={initialData as any} />);
         expect(await screen.findByText('Manage Admins')).toBeInTheDocument();
-        expect(screen.queryByText('David D')).not.toBeInTheDocument();
+        expect(screen.queryByText(testAdmins[3].name)).not.toBeInTheDocument();
         const input = screen.getByPlaceholderText('UH Username or UH Number');
-        await user.type(input, 'uid-4');
+        await user.type(input, testAdmins[3].uid);
         const addBtn = screen.getByRole('button', { name: 'Add' });
         await user.click(addBtn);
         await waitFor(() => {
             expect(memberAttributeResultsMock).toHaveBeenCalledTimes(1);
-            expect(memberAttributeResultsMock).toHaveBeenCalledWith(['uid-4']);
+            expect(memberAttributeResultsMock).toHaveBeenCalledWith([testAdmins[3].uid]);
         });
         const addModal = await screen.findByTestId('add-member-modal');
         expect(within(addModal).getByText('Add Member')).toBeInTheDocument();
-        expect(within(addModal).getByText('David D')).toBeInTheDocument();
+        expect(within(addModal).getByText(testAdmins[3].name)).toBeInTheDocument();
         const d = deferred<void>();
         addAdminMock.mockReturnValueOnce(d.promise);
         await user.click(within(addModal).getByRole('button', { name: 'Yes' }));
         expect(addAdminMock).toHaveBeenCalledTimes(1);
-        expect(addAdminMock).toHaveBeenCalledWith('uid-4');
+        expect(addAdminMock).toHaveBeenCalledWith(testAdmins[3].uid);
         await waitFor(() => {
             expect(screen.getByTestId('spinner')).toBeInTheDocument();
         });
@@ -357,7 +351,7 @@ describe('AdminTable', () => {
         });
         const successModal = await screen.findByTestId('success-modal');
         expect(within(successModal).getByText('Add Success')).toBeInTheDocument();
-        expect(within(successModal).getByText('Added David D')).toBeInTheDocument();
+        expect(within(successModal).getByText(`Added ${testAdmins[3].name}`)).toBeInTheDocument();
         expect(refreshMock).toHaveBeenCalled();
         const afterAddData = {
             ...initialData,
@@ -367,14 +361,14 @@ describe('AdminTable', () => {
         rerender(<AdminTable groupingGroupMembers={afterAddData as any} />);
 
         await waitFor(() => {
-            expect(screen.getByText('David D')).toBeInTheDocument();
+            expect(screen.getByText(testAdmins[3].name)).toBeInTheDocument();
         });
     });
     it('remove modal cancel branch closes modal', async () => {
         const user = userEvent.setup();
 
         const members = [
-            { resultCode: 'SUCCESS', uid: 'uid-1', uhUuid: '111', name: 'Alice A', firstName: 'Alice', lastName: 'A' }
+            testAdmins[0]
         ];
 
         render(
@@ -390,7 +384,7 @@ describe('AdminTable', () => {
             />
         );
 
-        const trash = screen.getByTestId('remove-user-111');
+        const trash = screen.getByTestId(`remove-user-${testAdmins[0].uhUuid}`);
         await user.click(trash);
 
         const modal = await screen.findByTestId('remove-member-modal');
@@ -407,7 +401,7 @@ describe('AdminTable', () => {
         const user = userEvent.setup();
 
         const members = [
-            { resultCode: 'SUCCESS', uid: 'uid-1', uhUuid: '111', name: 'Alice A', firstName: 'Alice', lastName: 'A' }
+            testAdmins[0]
         ];
 
         const { rerender } = render(
@@ -423,7 +417,7 @@ describe('AdminTable', () => {
             />
         );
 
-        const trash = screen.getByTestId('remove-user-111');
+        const trash = screen.getByTestId(`remove-user-${testAdmins[0].uhUuid}`);
         await user.click(trash);
 
         removeAdminMock.mockResolvedValueOnce(undefined);
@@ -459,7 +453,7 @@ describe('AdminTable', () => {
         const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         const members = [
-            { resultCode: 'SUCCESS', uid: 'uid-1', uhUuid: '111', name: 'Alice A', firstName: 'Alice', lastName: 'A' }
+            testAdmins[0]
         ];
 
         render(
@@ -475,7 +469,7 @@ describe('AdminTable', () => {
             />
         );
 
-        const trash = screen.getByTestId('remove-user-111');
+        const trash = screen.getByTestId(`remove-user-${testAdmins[0].uhUuid}`);
         await user.click(trash);
 
         removeAdminMock.mockRejectedValueOnce(new Error('fail'));
@@ -495,17 +489,10 @@ describe('AdminTable', () => {
         const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         const members = [
-            { resultCode: 'SUCCESS', uid: 'uid-1', uhUuid: '111', name: 'Alice A', firstName: 'Alice', lastName: 'A' }
+            testAdmins[0]
         ];
 
-        const newUser = {
-            uid: 'uid-2',
-            uhUuid: '222',
-            name: 'Bob B',
-            firstName: 'Bob',
-            lastName: 'B',
-            resultCode: 'SUCCESS'
-        };
+        const newUser = testAdmins[1];
 
         memberAttributeResultsMock.mockResolvedValueOnce({
             results: [newUser]
@@ -525,7 +512,7 @@ describe('AdminTable', () => {
         );
 
         const input = screen.getByPlaceholderText('UH Username or UH Number');
-        await user.type(input, 'uid-2');
+        await user.type(input, testAdmins[1].uid);
 
         const addBtn = screen.getByRole('button', { name: 'Add' });
         await user.click(addBtn);

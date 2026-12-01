@@ -825,7 +825,7 @@ describe('actions', () => {
             await getGroupingMembers(groupingPath, { sortBy, isAscending, page, size });
             expect(fetch).toHaveBeenCalledWith(
                 `${baseUrl}/groupings/${groupingPath}?` +
-                    `pageNumber=${page}&pageSize=${size}&sortBy=${sortBy}&isAscending=${isAscending}`,
+                `pageNumber=${page}&pageSize=${size}&sortBy=${sortBy}&isAscending=${isAscending}`,
                 {
                     headers: {
                         Authorization: `Bearer ${authToken}`
@@ -942,16 +942,16 @@ describe('actions', () => {
 
     describe('getDuplicateOwners', () => {
         const mockDuplicateOwners = {
-            'uuid-123': {
-                uhUuid: 'uuid-123',
-                name: 'John Doe',
-                uid: 'jdoe',
+            '99997010': {
+                uhUuid: '99997010',
+                name: 'Testf-iwt-a TestIAM-staff',
+                uid: 'testiwta',
                 paths: ['direct', 'owner-grouping:owners']
             },
-            'uuid-456': {
-                uhUuid: 'uuid-456',
-                name: 'Jane Smith',
-                uid: 'jsmith',
+            '99997027': {
+                uhUuid: '99997027',
+                name: 'Testf-iwt-b TestIAM-staff',
+                uid: 'testiwtb',
                 paths: ['owner-grouping-1:owners', 'owner-grouping-2:owners']
             }
         };

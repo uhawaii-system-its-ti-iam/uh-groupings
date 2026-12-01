@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 describe('GroupingMemberNameCell', () => {
-    const name = 'name';
-    const uid = 'uid';
-    const uhUuid = 'uhUuid';
+    const name = 'Testf-iwt-a TestIAM-staff';
+    const uid = 'testiwta';
+    const uhUuid = '99997010';
 
     it('should render the name', () => {
         render(<GroupingMemberNameCell name={name} uid={uid} uhUuid={uhUuid} />);
@@ -13,18 +13,19 @@ describe('GroupingMemberNameCell', () => {
     });
 
     it('should render the departmental account icon', () => {
-        const { rerender } = render(<GroupingMemberNameCell name={name} uid={'testiwta'} uhUuid={'testiwta'} />);
+        // Matching uid and uhUuid values deliberately simulate departmental accounts.
+        const { rerender } = render(<GroupingMemberNameCell name={name} uid="testiwta" uhUuid="testiwta" />);
         expect(screen.getByLabelText('Departmental Account Icon')).toBeInTheDocument();
 
-        rerender(<GroupingMemberNameCell name={name} uid={'dept123'} uhUuid={'dept123'} />);
+        rerender(<GroupingMemberNameCell name={name} uid="testiwtb" uhUuid="testiwtb" />);
         expect(screen.getByLabelText('Departmental Account Icon')).toBeInTheDocument();
     });
 
     it('should not render the departmental account icon for a personal account or missing UH UUID', () => {
-        const { rerender } = render(<GroupingMemberNameCell name={name} uid="testiwta" uhUuid="99997010" />);
+        const { rerender } = render(<GroupingMemberNameCell name={name} uid={uid} uhUuid={uhUuid} />);
         expect(screen.queryByLabelText('Departmental Account Icon')).not.toBeInTheDocument();
 
-        rerender(<GroupingMemberNameCell name={name} uid="testiwta" uhUuid="" />);
+        rerender(<GroupingMemberNameCell name={name} uid={uid} uhUuid="" />);
         expect(screen.queryByLabelText('Departmental Account Icon')).not.toBeInTheDocument();
     });
 });

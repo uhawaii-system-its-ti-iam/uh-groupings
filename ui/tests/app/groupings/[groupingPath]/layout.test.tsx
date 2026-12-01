@@ -20,7 +20,7 @@ const mockData: GroupingDescription = {
 beforeEach(() => {
     vi.clearAllMocks();
     vi.mock('@/lib/access/user.server', () => ({ getAuthorizedUser: vi.fn() }));
-    vi.mocked(getAuthorizedUser).mockResolvedValue({ uid: 'test-user', roles: [] } as never);
+    vi.mocked(getAuthorizedUser).mockResolvedValue({ uid: 'testiwta', roles: [] } as never);
     (isAdmin as Mock).mockResolvedValue(false);
     (isGroupingOwner as Mock).mockResolvedValue(true);
     (groupingDescription as Mock).mockResolvedValue(mockData);
