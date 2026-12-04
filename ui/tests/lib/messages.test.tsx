@@ -27,6 +27,7 @@ describe('message constants', () => {
             const result = message.Tooltip.TRASH_ICON_REMOVAL('admins');
             expect(result).toBe('Remove member from the Admins list');
         });
+
         it('should contain the orphan member tooltip and help link aria label', () => {
             expect(message.Tooltip.ORPHAN).toMatch(/missing member name/i);
             expect(message.Tooltip.ORPHAN).toMatch(/help@hawaii\.edu/);
