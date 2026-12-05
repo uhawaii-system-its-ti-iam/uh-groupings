@@ -1,24 +1,24 @@
 const TechnicalInfoSection = () => {
     const technicalInfoItems = [
-        { name: 'React.js', url: 'https://react.dev/learn', description: '(Quickstart)' },
-        { name: 'shadcn/ui', url: 'https://ui.shadcn.com/docs', description: '(Guide)' },
-        { name: 'Vitest', url: 'https://vitest.dev/guide/', description: '(Introduction)' },
-        { name: 'Next.js', url: 'https://nextjs.org/docs', description: '(Introduction)' },
+        { name: 'React.js', url: process.env.NEXT_PUBLIC_REACT_DOCS_URL, description: '(Quickstart)' },
+        { name: 'shadcn/ui', url: process.env.NEXT_PUBLIC_SHADCN_DOCS_URL, description: '(Guide)' },
+        { name: 'Vitest', url: process.env.NEXT_PUBLIC_VITEST_DOCS_URL, description: '(Introduction)' },
+        { name: 'Next.js', url: process.env.NEXT_PUBLIC_NEXTJS_DOCS_URL, description: '(Introduction)' },
         {
             name: 'Tanstack Table',
-            url: 'https://tanstack.com/table/v8/docs/introduction',
+            url: process.env.NEXT_PUBLIC_TANSTACK_TABLE_DOCS_URL,
             description: '(Introduction)'
         },
-        { name: 'React Testing Library', url: 'https://testing-library.com/', description: '(Documentation)' },
-        { name: 'Typescript', url: 'https://www.typescriptlang.org/docs/', description: '(Guide)' },
+        { name: 'React Testing Library', url: process.env.NEXT_PUBLIC_REACT_TESTING_LIBRARY_DOCS_URL, description: '(Documentation)' },
+        { name: 'Typescript', url: process.env.NEXT_PUBLIC_TYPESCRIPT_DOCS_URL, description: '(Guide)' },
         {
             name: 'Tanstack Query',
-            url: 'https://tanstack.com/query/latest/docs/framework/react/overview',
+            url: process.env.NEXT_PUBLIC_TANSTACK_QUERY_DOCS_URL,
             description: '(Guide)'
         },
         { name: '', url: '', description: '' },
-        { name: 'Tailwind CSS', url: 'https://v2.tailwindcss.com/docs', description: '(Guide)' },
-        { name: 'Iron Session', url: 'https://github.com/vvo/iron-session', description: '(GitHub)' }
+        { name: 'Tailwind CSS', url: process.env.NEXT_PUBLIC_TAILWIND_DOCS_URL, description: '(Guide)' },
+        { name: 'Iron Session', url: process.env.NEXT_PUBLIC_IRON_SESSION_URL, description: '(GitHub)' }
     ];
 
     return (
@@ -31,7 +31,7 @@ const TechnicalInfoSection = () => {
                         Source code is available on{' '}
                         <a
                             className="text-link-color hover:underline hover:text-link-hover-color"
-                            href="https://github.com/uhawaii-system-its-ti-iam/uh-groupings"
+                            href={process.env.NEXT_PUBLIC_UH_GROUPINGS_GITHUB_URL}
                         >
                             GitHub
                         </a>

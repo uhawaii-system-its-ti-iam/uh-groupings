@@ -7,7 +7,7 @@ const GeneralInfoSection = () => {
             answer: (
                 <a
                     className="text-link-color hover:underline hover:text-link-hover-color"
-                    href="https://hawaii.kualibuild.com/app/builder/#/app/6167985b528f872228ee1d4c/run"
+                    href={process.env.NEXT_PUBLIC_GROUPING_REQUEST_FORM_URL}
                     target={'_blank'}
                     rel="noopener noreferrer"
                     aria-label="A request form is available"
@@ -28,7 +28,7 @@ const GeneralInfoSection = () => {
                 <>
                     <a
                         className="text-link-color hover:underline hover:text-link-hover-color"
-                        href="https://uhawaii.atlassian.net/wiki/spaces/UHIAM/pages/13403213/UH+Groupings"
+                        href={process.env.NEXT_PUBLIC_UH_GROUPINGS_INFO_URL}
                         aria-label="General information about groupings is available"
                     >
                         General information about groupings is available.

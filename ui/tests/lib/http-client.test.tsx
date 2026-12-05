@@ -76,4 +76,34 @@ describe('HTTP helpers with a resolved user', () => {
         await request();
         expect(generateJWT).toHaveBeenNthCalledWith(1, user);
     });
+
+    it('should wait for the configured polling interval before checking the job again', async () => {
+        const pollInterval = Number(process.env.API_JOB_POLL_INTERVAL_MS);
+
+        expect(pollInterval).toBeGreaterThan(0);
+
+        vi.useFakeTimers();
+
+        try {
+            fetchMock
+                .mockResolvedValueOnce(response(1))
+                .mockResolvedValueOnce(response({ status: 'IN_PROGRESS' }))
+                .mockResolvedValueOnce(response({ status: 'COMPLETED', result: {} }));
+
+            const request = postRequestAsync('/endpoint', {}, 'application/json', user);
+
+            await vi.advanceTimersByTimeAsync(0);
+            expect(fetchMock).toHaveBeenCalledTimes(2);
+
+            await vi.advanceTimersByTimeAsync(pollInterval - 1);
+            expect(fetchMock).toHaveBeenCalledTimes(2);
+
+            await vi.advanceTimersByTimeAsync(1);
+            expect(fetchMock).toHaveBeenCalledTimes(3);
+
+            expect(await request).toEqual({});
+        } finally {
+            vi.useRealTimers();
+        }
+    });
 });

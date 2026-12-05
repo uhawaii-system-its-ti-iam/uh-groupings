@@ -121,31 +121,32 @@ describe('FeedbackForm', () => {
     });
 
     it('should validate feedback length', async () => {
+        const minLength = Number(process.env.NEXT_PUBLIC_FEEDBACK_FORM_MIN_LENGTH);
+        const maxLength = Number(process.env.NEXT_PUBLIC_FEEDBACK_FORM_MAX_LENGTH);
+
+        expect(Number.isInteger(minLength)).toBe(true);
+        expect(Number.isInteger(maxLength)).toBe(true);
+        expect(minLength).toBeGreaterThan(1);
+        expect(maxLength).toBeGreaterThanOrEqual(minLength);
+
         const user = userEvent.setup();
         render(<FeedbackForm currentUser={testUser} />);
 
-        const minLengthText = 'testMinLength';
-        const maxLengthText = 'testMaxLength'.repeat(501);
+        const minLengthText = 'a'.repeat(minLength - 1);
+        const maxLengthText = 'a'.repeat(maxLength + 1);
 
-        await waitFor(
-            async () => {
-                await user.type(screen.getByRole('textbox', { name: 'Your Feedback: *' }), minLengthText);
-            },
-            { timeout: 5000 }
-        );
-        expect(screen.getByRole('button', { name: 'Submit' })).toBeDisabled();
-        expect(screen.getByText('Feedback must be at least 15 characters')).toBeInTheDocument();
+        const textbox = screen.getByRole('textbox', { name: 'Your Feedback: *' });
 
-        await waitFor(
-            async () => {
-                const textbox = screen.getByRole('textbox', { name: 'Your Feedback: *' });
-                await user.clear(textbox);
-                await user.click(textbox);
-                await user.paste(maxLengthText);
-            },
-            { timeout: 5000 }
-        );
+        await user.type(textbox, minLengthText);
+
+        expect(await screen.findByText(`Feedback must be at least ${minLength} characters`)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Submit' })).toBeDisabled();
-        expect(screen.getByText('Feedback must be 500 characters or less')).toBeInTheDocument();
+
+        await user.clear(textbox);
+        await user.click(textbox);
+        await user.paste(maxLengthText);
+
+        expect(await screen.findByText(`Feedback must be ${maxLength} characters or less`)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Submit' })).toBeDisabled();
     });
 });
