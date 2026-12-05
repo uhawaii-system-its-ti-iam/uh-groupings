@@ -7,8 +7,20 @@ import { signOutFromEntra } from '@/lib/auth-client';
 import Role from '@/lib/access/role';
 import DynamicModal from '@/components/modal/dynamic-modal';
 
-const timeout = 1000 * 60 * 30; // Total timeout - 30 minutes in milliseconds
-const promptBeforeIdle = 1000 * 60 * 5; // Time prior to timeout until modal opens - 5 minutes in milliseconds
+let timeout = 1000 * 60 * Number(process.env.NEXT_PUBLIC_SESSION_TIMEOUT_MINUTES);
+let promptBeforeIdle = 1000 * 60 * Number(process.env.NEXT_PUBLIC_SESSION_WARNING_MINUTES);
+
+if (
+    !Number.isFinite(timeout) ||
+    !Number.isFinite(promptBeforeIdle) ||
+    timeout <= 0 ||
+    promptBeforeIdle <= 0 ||
+    promptBeforeIdle >= timeout ||
+    timeout > 2147483647
+) {
+    timeout = 1000 * 60 * 30;
+    promptBeforeIdle = 1000 * 60 * 5;
+}
 
 const TimeoutModal = ({ currentUser }: { currentUser: User }) => {
     const [open, setOpen] = useState(false);

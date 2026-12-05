@@ -14,6 +14,7 @@ import { useState } from 'react';
 import ErrorAlert from './error-alert';
 import SuccessAlert from './success-alert';
 
+const minLength = parseInt(process.env.NEXT_PUBLIC_FEEDBACK_FORM_MIN_LENGTH as string);
 const maxLength = parseInt(process.env.NEXT_PUBLIC_FEEDBACK_FORM_MAX_LENGTH as string);
 
 export const feedbackFormSchema = z.object({
@@ -22,8 +23,8 @@ export const feedbackFormSchema = z.object({
     email: z.string().email(),
     message: z
         .string()
-        .min(15, 'Feedback must be at least 15 characters')
-        .max(500, 'Feedback must be 500 characters or less')
+        .min(minLength, `Feedback must be at least ${minLength} characters`)
+        .max(maxLength, `Feedback must be ${maxLength} characters or less`)
 });
 
 const FeedbackForm = ({ currentUser }: { currentUser: User }) => {
@@ -136,9 +137,9 @@ const FeedbackForm = ({ currentUser }: { currentUser: User }) => {
                                     className={`text-sm ${
                                         message.length === 0
                                             ? 'text-gray-500'
-                                            : message.length > maxLength || message.length < 15
-                                              ? 'text-red-500'
-                                              : 'text-gray-500'
+                                            : message.length > maxLength || message.length < minLength
+                                                ? 'text-red-500'
+                                                : 'text-gray-500'
                                     }`}
                                 >
                                     {message.length}/{maxLength} characters
