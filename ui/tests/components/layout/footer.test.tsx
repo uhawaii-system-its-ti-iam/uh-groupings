@@ -6,6 +6,12 @@ describe('Footer', () => {
     it('should render a footer with the UH System logo and appropriate links', () => {
         render(<Footer />);
 
+        const nonDiscriminationUrl = process.env.NEXT_PUBLIC_NON_DISCRIMINATION_POLICY_URL;
+        const executivePolicyUrl = process.env.NEXT_PUBLIC_EXECUTIVE_POLICY_URL;
+
+        expect(nonDiscriminationUrl).toBeTruthy();
+        expect(executivePolicyUrl).toBeTruthy();
+
         expect(screen.getByRole('contentinfo')).toBeInTheDocument();
         expect(screen.getByRole('img', { name: 'UH System logo' })).toHaveAttribute(
             'src',
@@ -15,10 +21,10 @@ describe('Footer', () => {
             screen.getByRole('link', {
                 name: 'equal opportunity institution'
             })
-        ).toHaveAttribute('href', 'https://www.hawaii.edu/offices/eeo/policies/?policy=antidisc');
+        ).toHaveAttribute('href', nonDiscriminationUrl);
         expect(screen.getByRole('link', { name: 'Usage Policy' })).toHaveAttribute(
             'href',
-            'https://www.hawaii.edu/policy/docs/temp/ep2.210.pdf'
+            executivePolicyUrl
         );
     });
 });

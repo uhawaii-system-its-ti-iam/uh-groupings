@@ -17,7 +17,7 @@ const Footer = () => (
                     <p>
                         The University of Hawai&#699;i is an&nbsp;
                         <a
-                            href="https://www.hawaii.edu/offices/eeo/policies/?policy=antidisc"
+                            href={process.env.NEXT_PUBLIC_NON_DISCRIMINATION_POLICY_URL}
                             className="underline hover:text-gray-300"
                         >
                             equal opportunity institution
@@ -27,7 +27,7 @@ const Footer = () => (
                     <p className="mt-4">
                         Use of this site implies consent with our&nbsp;
                         <a
-                            href="https://www.hawaii.edu/policy/docs/temp/ep2.210.pdf"
+                            href={process.env.NEXT_PUBLIC_EXECUTIVE_POLICY_URL}
                             className="underline hover:text-gray-300"
                             title="UH Usage Policy"
                         >

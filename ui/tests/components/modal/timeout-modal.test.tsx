@@ -7,11 +7,23 @@ import { signOutFromEntra } from '@/lib/auth-client';
 
 const testUser: User = JSON.parse(process.env.TEST_USER_A as string);
 
+const timeoutMinutes = Number(process.env.NEXT_PUBLIC_SESSION_TIMEOUT_MINUTES);
+const warningMinutes = Number(process.env.NEXT_PUBLIC_SESSION_WARNING_MINUTES);
+
+const timeout = 1000 * 60 * timeoutMinutes;
+const promptBeforeIdle = 1000 * 60 * warningMinutes;
+const promptTime = timeout - promptBeforeIdle;
+
 vi.mock('@/lib/auth-client', () => ({ signOutFromEntra: vi.fn() }));
 
 describe('TimeoutModal', () => {
     beforeEach(() => {
         vi.useFakeTimers();
+        vi.clearAllMocks();
+
+        expect(timeoutMinutes).toBeGreaterThan(0);
+        expect(warningMinutes).toBeGreaterThan(0);
+        expect(warningMinutes).toBeLessThan(timeoutMinutes);
     });
 
     afterEach(() => {
@@ -22,27 +34,27 @@ describe('TimeoutModal', () => {
     it('should not open the timeout modal when the user is not logged-in', () => {
         render(<TimeoutModal currentUser={testUser} />);
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 25));
+        act(() => vi.advanceTimersByTime(promptTime));
         fireEvent.focus(document);
 
         expect(screen.queryByRole('alertdialog', { name: 'Inactivity Warning' })).not.toBeInTheDocument();
     });
 
-    it('should not open the timeout modal before 25 minutes of idle', () => {
+    it('should not open the timeout modal before the configured warning time', () => {
         testUser.roles.push(Role.UH);
         render(<TimeoutModal currentUser={testUser} />);
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 24));
+        act(() => vi.advanceTimersByTime(promptTime - 1000));
         fireEvent.focus(document);
 
         expect(screen.queryByRole('alertdialog', { name: 'Inactivity Warning' })).not.toBeInTheDocument();
     });
 
-    it('should open the timeout modal after 25 minutes of idle', () => {
+    it('should open the timeout modal after the configured idle time', () => {
         testUser.roles.push(Role.UH);
         render(<TimeoutModal currentUser={testUser} />);
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 25));
+        act(() => vi.advanceTimersByTime(promptTime));
         fireEvent.focus(document);
 
         expect(screen.getByRole('alertdialog', { name: 'Inactivity Warning' })).toBeInTheDocument();
@@ -52,18 +64,21 @@ describe('TimeoutModal', () => {
         testUser.roles.push(Role.UH);
         render(<TimeoutModal currentUser={testUser} />);
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 25));
+        act(() => vi.advanceTimersByTime(promptTime));
         fireEvent.focus(document);
 
         expect(screen.getByRole('alertdialog', { name: 'Inactivity Warning' })).toBeInTheDocument();
 
-        for (let i = 5; i >= 0; i--) {
+        for (let i = warningMinutes; i >= 0; i--) {
             const matches = screen.getAllByText((_, element) =>
                 element?.tagName === 'P' && element.textContent?.includes(`${i}:00`)
             );
             expect(matches.length).toBe(1);
-            act(() => vi.advanceTimersByTime(1000 * 60));
-            fireEvent.focus(document);
+
+            if (i > 0) {
+                act(() => vi.advanceTimersByTime(1000 * 60));
+                fireEvent.focus(document);
+            }
         }
     });
 
@@ -71,14 +86,14 @@ describe('TimeoutModal', () => {
         testUser.roles.push(Role.UH);
         render(<TimeoutModal currentUser={testUser} />);
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 25));
+        act(() => vi.advanceTimersByTime(promptTime));
         fireEvent.focus(document);
 
         expect(screen.getByRole('alertdialog', { name: 'Inactivity Warning' })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Stay logged in' }));
         expect(screen.queryByRole('alertdialog', { name: 'Inactivity Warning' })).not.toBeInTheDocument();
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 24));
+        act(() => vi.advanceTimersByTime(promptTime - 1000));
         fireEvent.focus(document);
 
         expect(screen.queryByRole('alertdialog', { name: 'Inactivity Warning' })).not.toBeInTheDocument();
@@ -88,19 +103,19 @@ describe('TimeoutModal', () => {
         testUser.roles.push(Role.UH);
         render(<TimeoutModal currentUser={testUser} />);
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 25));
+        act(() => vi.advanceTimersByTime(promptTime));
         fireEvent.focus(document);
 
         expect(screen.getByRole('alertdialog', { name: 'Inactivity Warning' })).toBeInTheDocument();
-        fireEvent.click(screen.getByText('Log off now' ));
+        fireEvent.click(screen.getByText('Log off now'));
         expect(signOutFromEntra).toHaveBeenCalled();
     });
 
-    it('should logout after 30 minutes of idle', () => {
+    it('should logout after the configured session timeout', () => {
         testUser.roles.push(Role.UH);
         render(<TimeoutModal currentUser={testUser} />);
 
-        act(() => vi.advanceTimersByTime(1000 * 60 * 30 + 1));
+        act(() => vi.advanceTimersByTime(timeout + 1));
         fireEvent.focus(document);
 
         expect(signOutFromEntra).toHaveBeenCalled();

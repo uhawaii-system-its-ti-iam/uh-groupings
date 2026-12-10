@@ -8,9 +8,9 @@ const BeforeLogin = () => (
         <UHGroupingsInfo size='lg'/>
         <div className="row">
             <div className="text-center">
-                <a href="https://uhawaii.atlassian.net/wiki/spaces/UHIAM/pages/13403213/UH+Groupings">
+                <a href={process.env.NEXT_PUBLIC_UH_GROUPINGS_INFO_URL}>
                     <Button size="lg" variant="default">
-                            Learn More <FontAwesomeIcon className="ml-1" icon={faArrowRight} />
+                        Learn More <FontAwesomeIcon className="ml-1" icon={faArrowRight} />
                     </Button>
                 </a>
             </div>

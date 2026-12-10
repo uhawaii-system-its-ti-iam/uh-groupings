@@ -4,6 +4,11 @@ import { generateJWT } from './jwt-service';
 import type User from './access/user';
 
 const baseUrl = process.env.NEXT_PUBLIC_API_2_1_BASE_URL as string;
+const pollInterval = Number(process.env.API_JOB_POLL_INTERVAL_MS);
+
+if (!Number.isInteger(pollInterval) || pollInterval <= 0 || pollInterval > 2147483647) {
+    throw new Error('API_JOB_POLL_INTERVAL_MS must be a valid positive timer interval');
+}
 
 enum HTTPMethod {
     GET = 'GET',
@@ -24,7 +29,7 @@ enum Status {
  *
  * @returns setTimeout promise
  */
-const delay = async (ms = 5000) => new Promise((res) => setTimeout(res, ms));
+const delay = async (ms = pollInterval) => new Promise((res) => setTimeout(res, ms));
 
 /**
  * Polls to getAsyncJobResult API endpoint until the async job has completed with a result.

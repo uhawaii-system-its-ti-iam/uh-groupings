@@ -4,7 +4,9 @@ import BeforeLogin from '@/app/(home)/_components/before-login';
 
 describe('BeforeLogin', () => {
     it('renders UHGroupingsInfo and a button with correct text and link', () => {
-        const linkUrl = 'https://uhawaii.atlassian.net/wiki/spaces/UHIAM/pages/13403213/UH+Groupings';
+        const linkUrl = process.env.NEXT_PUBLIC_UH_GROUPINGS_INFO_URL;
+
+        expect(linkUrl).toBeTruthy();
 
         render(<BeforeLogin />);
 
